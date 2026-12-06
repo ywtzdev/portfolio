@@ -271,9 +271,9 @@ footer{padding-block:28px 40px;color:var(--muted);font-size:13.5px;border-top:1p
 
   <section id="work" aria-labelledby="work-h">
     <div class="sec-head">
-      <span class="label">Case studies · source is private, walkthrough on request</span>
+      <span class="label">Case studies · <a href="https://github.com/ywtzdev/taxi-platform" target="_blank" rel="noopener">source on GitHub</a></span>
       <h2 id="work-h">Work</h2>
-      <p>One platform, two companies. Each runs on its own server and database, so an incident at one cannot reach the other. 66 shared backend modules are kept byte-identical by a pre-commit check.</p>
+      <p>One platform, two companies. Each runs on its own server and database, so an incident at one cannot reach the other. 69 shared backend modules are kept byte-identical by a pre-commit check, and both Android apps build from one Gradle project with a shared <span class="mono">:core</span> module.</p>
     </div>
     <div class="projects">
       <article class="proj">
@@ -282,7 +282,7 @@ footer{padding-block:28px 40px;color:var(--muted);font-size:13.5px;border-top:1p
         <p>A ride-hailing platform with about 1,000 drivers. I replaced its hosted backend-as-a-service with callme-core, without drivers changing how they work.</p>
         <div class="facts">
           <div><strong>~1,090</strong><span>drivers reached per order</span></div>
-          <div><strong>268</strong><span>Android unit tests</span></div>
+          <div><strong>344</strong><span>Android unit tests</span></div>
           <div><strong>100/100</strong><span>flows in worst-case burst test</span></div>
         </div>
         <ul>
@@ -309,6 +309,7 @@ footer{padding-block:28px 40px;color:var(--muted);font-size:13.5px;border-top:1p
         <a class="more" href="https://github.com/ywtzdev/mingalarpar-taxi-showcase" target="_blank" rel="noopener">Read the case study →</a>
       </article>
     </div>
+    <p style="margin-top:20px"><a class="more" href="https://github.com/ywtzdev/taxi-platform" target="_blank" rel="noopener">Browse the source: both Android apps, the shared core module and both backends →</a></p>
   </section>
 
   <section id="open-source" aria-labelledby="os-h">
@@ -394,6 +395,8 @@ footer{padding-block:28px 40px;color:var(--muted);font-size:13.5px;border-top:1p
       <div class="inc"><h3>The customer saw no car.</h3><p>A driver's phone clock ran 77 s ahead, so every GPS fix looked like it came from the future and the server refused it.</p><p class="fix">The server stamps all business times; phones send the age of a fix from their monotonic clock.</p></div>
       <div class="inc"><h3>Distance dispatch silently stopped.</h3><p>A read inside an event transaction saw its own staged write.</p><p class="fix">Root cause traced and fixed; the full trace is in the case study.</p></div>
       <div class="inc"><h3>The worker ran out of memory every ~3.5 h.</h3><p>Idle poll waiters were never released.</p><p class="fix">Waiters are released, and the worker now wakes on NOTIFY instead of polling.</p></div>
+      <div class="inc"><h3>"The driver app keeps stopping in the background."</h3><p>Crashlytics showed one crash behind it in both apps: Android kills the app when a foreground service is started but never promoted. On some phones the location type was refused and the service stopped without promoting.</p><p class="fix">Every service now answers the start, falling back to a short service, and a running one is never demoted. 1.8.2 already reported zero of these crashes.</p></div>
+      <div class="inc"><h3>"Update" opened the wrong app store.</h3><p>On Xiaomi and Oppo phones the update button opened the phone maker's store, so drivers on old, crashing versions could not update.</p><p class="fix">The app now targets Google Play explicitly, HTTPS link first, with no generic fallback while Play is installed.</p></div>
     </div>
   </section>
 
@@ -443,7 +446,7 @@ footer{padding-block:28px 40px;color:var(--muted);font-size:13.5px;border-top:1p
 
   <section id="contact" aria-labelledby="ct-h">
     <div class="contact">
-      <div class="sec-head" style="margin:0"><span class="label">Kuala Lumpur · open to IT administration, backend and Android roles</span><h2 id="ct-h">Want a walkthrough of the code?</h2><p>The source is private. I'm happy to walk qualified reviewers through it on a call.</p></div>
+      <div class="sec-head" style="margin:0"><span class="label">Kuala Lumpur · open to IT administration, backend and Android roles</span><h2 id="ct-h">Want a walkthrough of the code?</h2><p>A showcase snapshot of the source is <a href="https://github.com/ywtzdev/taxi-platform" target="_blank" rel="noopener">on GitHub</a>. I'm happy to walk reviewers through the full history on a call.</p></div>
       <div class="links">
         <a class="btn primary" href="https://www.linkedin.com/in/yewintayza/" target="_blank" rel="noopener">Message me on LinkedIn</a>
         <a class="btn" href="Ye_Win_Tay_Za_CV.pdf" target="_blank" rel="noopener">Download CV</a>
