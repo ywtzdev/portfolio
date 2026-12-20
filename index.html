@@ -273,7 +273,7 @@ footer{padding-block:28px 40px;color:var(--muted);font-size:13.5px;border-top:1p
     <div class="sec-head">
       <span class="label">Case studies · <a href="https://github.com/ywtzdev/taxi-platform" target="_blank" rel="noopener">source on GitHub</a></span>
       <h2 id="work-h">Work</h2>
-      <p>One platform, two companies. Each runs on its own server and database, so an incident at one cannot reach the other. 69 shared backend modules are kept byte-identical by a pre-commit check, and both Android apps build from one Gradle project with a shared <span class="mono">:core</span> module.</p>
+      <p>One platform, two companies. Each runs on its own server and database, so an incident at one cannot reach the other. 70 shared backend modules are kept byte-identical by a pre-commit check, and both Android apps build from one Gradle project with a shared <span class="mono">:core</span> module.</p>
     </div>
     <div class="projects">
       <article class="proj">
@@ -282,12 +282,12 @@ footer{padding-block:28px 40px;color:var(--muted);font-size:13.5px;border-top:1p
         <p>A ride-hailing platform with about 1,000 drivers. I replaced its hosted backend-as-a-service with callme-core, without drivers changing how they work.</p>
         <div class="facts">
           <div><strong>~1,090</strong><span>drivers reached per order</span></div>
-          <div><strong>344</strong><span>Android unit tests</span></div>
+          <div><strong>365</strong><span>Android unit tests</span></div>
           <div><strong>100/100</strong><span>flows in worst-case burst test</span></div>
         </div>
         <ul>
           <li>Fair dispatch with a server-enforced accept lock</li>
-          <li>Transactional accept, cancel and wallet settlement</li>
+          <li>Transactional accept, cancel, deposit guard and wallet settlement</li>
           <li>Deploys back up the database first and roll back on their own</li>
         </ul>
         <a class="more" href="https://github.com/ywtzdev/taxi-platform/tree/main/case-studies/callme" target="_blank" rel="noopener">Read the case study →</a>
@@ -297,14 +297,14 @@ footer{padding-block:28px 40px;color:var(--muted);font-size:13.5px;border-top:1p
         <h3>Mingalarpar Taxi</h3>
         <p>The sister product on the same platform, with its own rules: vehicle classes (EV or standard), an SOS channel, coin rewards and automatic order recovery.</p>
         <div class="facts">
-          <div><strong>6,365</strong><span>orders in the system</span></div>
-          <div><strong>42</strong><span>step customer end-to-end check</span></div>
+          <div><strong>9,900+</strong><span>orders in the system</span></div>
+          <div><strong>321</strong><span>Android unit tests</span></div>
           <div><strong>3 min</strong><span>race-safe auto-freeze</span></div>
         </div>
         <ul>
           <li>SOS alerts with an acknowledgement ledger for staff</li>
+          <li>Scheduled and regular orders dispatched in independent lanes</li>
           <li>Coin economy on the same idempotent finance path as wallets</li>
-          <li>A watchdog re-checks orders so a lost timer cannot strand one</li>
         </ul>
         <a class="more" href="https://github.com/ywtzdev/taxi-platform/tree/main/case-studies/mingalarpar" target="_blank" rel="noopener">Read the case study →</a>
       </article>
@@ -397,6 +397,8 @@ footer{padding-block:28px 40px;color:var(--muted);font-size:13.5px;border-top:1p
       <div class="inc"><h3>The worker ran out of memory every ~3.5 h.</h3><p>Idle poll waiters were never released.</p><p class="fix">Waiters are released, and the worker now wakes on NOTIFY instead of polling.</p></div>
       <div class="inc"><h3>"The driver app keeps stopping in the background."</h3><p>Crashlytics showed one crash behind it in both apps: Android kills the app when a foreground service is started but never promoted. On some phones the location type was refused and the service stopped without promoting.</p><p class="fix">Every service now answers the start, falling back to a short service, and a running one is never demoted. 1.8.2 already reported zero of these crashes.</p></div>
       <div class="inc"><h3>"Update" opened the wrong app store.</h3><p>On Xiaomi and Oppo phones the update button opened the phone maker's store, so drivers on old, crashing versions could not update.</p><p class="fix">The app now targets Google Play explicitly, HTTPS link first, with no generic fallback while Play is installed.</p></div>
+      <div class="inc"><h3>Accounts could hit a 500-session login lockout.</h3><p>Live audits found 50,000+ unrevoked sessions per database (up to 599 on one device) while hourly pruning capped at 50 rows, pushing active accounts past the 500-row verification limit on phone switch.</p><p class="fix">Added bounded <span class="mono">SKIP LOCKED</span> pruning (expired, revoked and same-device duplicates, keeping the newest 5 plus a 10 min grace). Live tables dropped from 50k–57k rows to ~2.1k–2.4k with zero sign-outs.</p></div>
+      <div class="inc"><h3>Two isolated VPSs shared one Telegram monitor bot.</h3><p>Telegram allows only one <span class="mono">getUpdates</span> poller per bot token, leaving the second VPS push-only with no interactive status controls.</p><p class="fix">Exposed a read-only, HMAC-SHA256-signed Unix-socket RPC behind IP-restricted Caddy on port 443 — zero extra firewall ports, zero SSH keys between servers.</p></div>
     </div>
   </section>
 
