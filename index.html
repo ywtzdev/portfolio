@@ -282,13 +282,13 @@ footer{padding-block:28px 40px;color:var(--muted);font-size:13.5px;border-top:1p
         <p>A ride-hailing platform with about 1,000 drivers. I replaced its hosted backend-as-a-service with callme-core, without drivers changing how they work.</p>
         <div class="facts">
           <div><strong>~1,090</strong><span>drivers reached per order</span></div>
-          <div><strong>365</strong><span>Android unit tests</span></div>
+          <div><strong>367</strong><span>Android unit tests</span></div>
           <div><strong>100/100</strong><span>flows in worst-case burst test</span></div>
         </div>
         <ul>
           <li>Fair dispatch with a server-enforced accept lock</li>
           <li>Transactional accept, cancel, deposit guard and wallet settlement</li>
-          <li>Deploys back up the database first and roll back on their own</li>
+          <li>Safe force-update deferral during active or scheduled trips</li>
         </ul>
         <a class="more" href="https://github.com/ywtzdev/taxi-platform/tree/main/case-studies/callme" target="_blank" rel="noopener">Read the case study →</a>
       </article>
@@ -298,13 +298,13 @@ footer{padding-block:28px 40px;color:var(--muted);font-size:13.5px;border-top:1p
         <p>The sister product on the same platform, with its own rules: vehicle classes (EV or standard), an SOS channel, coin rewards and automatic order recovery.</p>
         <div class="facts">
           <div><strong>9,900+</strong><span>orders in the system</span></div>
-          <div><strong>321</strong><span>Android unit tests</span></div>
+          <div><strong>325</strong><span>Android unit tests</span></div>
           <div><strong>3 min</strong><span>race-safe auto-freeze</span></div>
         </div>
         <ul>
           <li>SOS alerts with an acknowledgement ledger for staff</li>
           <li>Scheduled and regular orders dispatched in independent lanes</li>
-          <li>Coin economy on the same idempotent finance path as wallets</li>
+          <li>Staff Repeat dispatch capped by race-safe Auto-Cancel deadlines</li>
         </ul>
         <a class="more" href="https://github.com/ywtzdev/taxi-platform/tree/main/case-studies/mingalarpar" target="_blank" rel="noopener">Read the case study →</a>
       </article>
