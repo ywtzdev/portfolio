@@ -274,7 +274,7 @@ footer{padding-block:28px 40px;color:var(--muted);font-size:13.5px;border-top:1p
     <div class="sec-head">
       <span class="label">Case studies · <a href="https://github.com/ywtzdev/taxi-platform" target="_blank" rel="noopener">public showcase on GitHub</a></span>
       <h2 id="work-h">Work</h2>
-      <p>One platform, two companies. Each runs on its own server and database, so an incident at one cannot reach the other. 83 shared backend modules are kept byte-identical by a pre-commit check, and both Android apps build from one Gradle project with a shared <span class="mono">:core</span> module.</p>
+      <p>One platform, two companies. Each runs on its own server and database, so an incident at one cannot reach the other. 85 shared backend modules are kept byte-identical by a pre-commit check, and both Android apps build from one Gradle project with a shared <span class="mono">:core</span> module.</p>
     </div>
     <div class="projects">
       <article class="proj">
@@ -283,13 +283,13 @@ footer{padding-block:28px 40px;color:var(--muted);font-size:13.5px;border-top:1p
         <p>A ride-hailing platform with about 1,000 drivers. I replaced its hosted backend-as-a-service with callme-core, without drivers changing how they work.</p>
         <div class="facts">
           <div><strong>~1,090</strong><span>drivers reached per order</span></div>
-          <div><strong>373</strong><span>Android unit tests</span></div>
+          <div><strong>374</strong><span>Android unit tests</span></div>
           <div><strong>100/100</strong><span>flows in worst-case burst test</span></div>
         </div>
         <ul>
           <li>Fair dispatch with a server-enforced accept lock</li>
           <li>Transactional accept, cancel, deposit guard and wallet settlement</li>
-          <li>Safe force-update deferral and ORS road-gap meter protection</li>
+          <li>Keystore-only revocable sessions, safe force-update deferral &amp; ORS road-gap protection</li>
         </ul>
         <div class="more" style="display:flex;gap:16px;flex-wrap:wrap"><a href="https://github.com/ywtzdev/taxi-platform/tree/main/case-studies/callme" target="_blank" rel="noopener">Read the case study →</a><a href="https://play.google.com/store/apps/details?id=com.christayza.pickuptaxi" target="_blank" rel="noopener">Google Play ↗</a></div>
       </article>
@@ -299,7 +299,7 @@ footer{padding-block:28px 40px;color:var(--muted);font-size:13.5px;border-top:1p
         <p>The sister product on the same platform, with its own rules: vehicle classes (EV or standard), an SOS channel, coin rewards and automatic order recovery.</p>
         <div class="facts">
           <div><strong>10,000+</strong><span>orders in the system</span></div>
-          <div><strong>336</strong><span>Android unit tests</span></div>
+          <div><strong>338</strong><span>Android unit tests</span></div>
           <div><strong>3 min</strong><span>race-safe auto-freeze</span></div>
         </div>
         <ul>
